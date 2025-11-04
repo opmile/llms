@@ -1,12 +1,8 @@
-# Diferenciando Conceitos
-
----
-
-## Assistente x Agente
+# Assistente x Agente
 
 A principal diferença entre um **assistente de IA e um agente de IA** reside na sua autonomia e na natureza das tarefas que executam. 
 
-### Assistente de IA
+## Assistente de IA
 
 * **Reativo e controlado**: Um assistente de IA é reativo, o que significa que ele espera por comandos ou perguntas diretas do usuário para agir. Ele não inicia tarefas por conta própria.
 
@@ -16,7 +12,7 @@ A principal diferença entre um **assistente de IA e um agente de IA** reside na
 
 * **Exemplos comuns**: Siri, Alexa, Google Assistant e a maioria dos chatbots de FAQ são exemplos de assistentes de IA. 
 
-### Agente de IA
+## Agente de IA
 
 * **Proativo e autônomo**: Um agente de IA é projetado para operar de forma independente e proativa para atingir um objetivo específico. Ele pode tomar decisões e executar ações sem intervenção humana constante.
 

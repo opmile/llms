@@ -95,26 +95,22 @@ Não é sobre ser complexo.
 
 ## Um pouco de matemática
 
-Certo. Vamos aprofundar sem virar um tratado acadêmico, mas agora trazendo **como** o modelo funciona de fato, onde a tal matemática entra, e o que **parâmetros** realmente são.
-
-Respira, vamos por partes.
-
 ---
 
-## 1) LLM ainda é um “preditor de próxima palavra”
+### 1) LLM ainda é um “preditor de próxima palavra”
 
 Isso não muda. Mas agora vamos formalizar:
 
 Dado um texto anterior
-[
+```
 (x_1, x_2, ..., x_t)
-]
+```
 
 o modelo tenta estimar a probabilidade da próxima unidade (token):
 
-[
-P(x_{t+1} \mid x_1, x_2, ..., x_t)
-]
+```
+P(x_{t+1}| x_1, x_2, ..., x_t)
+```
 
 Ou seja, ele aprende uma **função de probabilidade** que, ao ver uma sequência anterior, “chuta” a próxima.
 
@@ -122,7 +118,7 @@ Esse “chute” não é aleatório: é calculado por uma **rede neural gigante*
 
 ---
 
-## 2) Onde entram os **parâmetros**
+### 2) Onde entram os **parâmetros**
 
 Pensa nos parâmetros como **botões internos ajustáveis**.
 Durante o treinamento, o modelo mexe nesses botões para melhorar sua capacidade de prever a próxima palavra.
@@ -134,12 +130,10 @@ Se quisermos ser formais:
 * Cada camada do modelo contém matrizes de pesos.
 * Esses pesos são atualizados usando **gradiente descendente**, guiado por uma função de perda (loss).
 
-### Exemplo simples:
-
 Para uma camada linear:
-[
+```
 y = Wx + b
-]
+```
 
 * (W) é uma matriz de pesos → **parâmetros**
 * (b) é um vetor de bias → **parâmetros**
@@ -149,9 +143,61 @@ Quando falamos “um modelo tem 7 bilhões de parâmetros”, significa que:
 
 * Somando todos os pesos e biases da rede → temos **7 bilhões de números ajustáveis**.
 
+#### Perceptrons
+
+A ponte entre um perceptron clássico e os parâmetros de uma LLM é mais direta do que parece. No fim das contas, uma LLM é só um *monte gigantesco de perceptrons empilhados de maneira inteligente*.
+
+Vou colocar de forma limpa:
+
+1. **Perceptron básico**
+   Um perceptron é uma função simples do tipo:
+
+```
+saida = ativação( w1*x1 + w2*x2 + ... + wn*xn + b )
+```
+
+Os **w** (pesos) e o **b** (bias) são os **parâmetros**.
+Eles dizem como cada entrada influencia a saída.
+
+2. **Quando você empilha perceptrons, você cria camadas**
+   Rede neural = muitos perceptrons ligados.
+   Cada camada aprende representações mais sofisticadas do que a anterior.
+
+3. **Agora imagina isso em escala absurda**
+   Uma LLM não tem "um punhadinho de pesos".
+   Ela tem **bilhões**.
+   Cada peso é um número ajustado durante o treino para que a rede aprenda padrões da linguagem.
+
+A sacada é: **não existe uma diferença conceitual entre um perceptron e uma LLM.**
+A diferença é *escala e arquitetura*.
+
+4. **O que significa “parâmetros da LLM”**
+   São os mesmos **pesos** e **bias** que o perceptron já tinha.
+   Só que agora distribuídos em:
+
+* camadas de atenção (Transformer)
+* camadas feed-forward gigantes
+* embeddings
+* normalizações
+
+E por que tantos parâmetros?
+Porque linguagem é *rica*, cheia de nuance, ambiguidade e contexto.
+Para reconhecer padrões de linguagem, você precisa que o modelo consiga representar relações muito variadas entre palavras, frases, conceitos. Isso requer **muitos graus de liberdade** → muitos parâmetros.
+
+5. **Intuição final**
+   Perceptron: “Isso é um gato ou não?”
+   LLM: “Qual é o próximo token que faz sentido aqui, considerando tudo que já foi dito, estilo, intenção, regras semânticas e consistência sintática?”
+
+A matemática base é idêntica.
+A intenção e a escala mudam tudo.
+
+Se eu tivesse que resumir em uma frase:
+
+> **Uma LLM é uma rede neural com um número colossal de perceptrons interligados, e os parâmetros da LLM são exatamente os pesos e bias desses perceptrons.**
+
 ---
 
-## 3) Por que mais parâmetros dão mais “capacidade”
+### 3) Por que mais parâmetros dão mais “capacidade”
 
 Mais parâmetros = mais espaço para armazenar padrões sutis.
 
@@ -165,7 +211,7 @@ Não é inteligência.
 
 ---
 
-## 4) Exemplo real de tamanhos
+### 4) Exemplo real de tamanhos
 
 | Modelo           | Parâmetros   | O que isso significa na prática                  |
 | ---------------- | ------------ | ------------------------------------------------ |
@@ -183,9 +229,9 @@ Mas o tamanho **define o nível de complexidade de padrão** que o modelo pode a
 
 Transformers usam um mecanismo chamado **self-attention**:
 
-[
-\text{Attention}(Q, K, V) = \text{softmax}\left(\frac{QK^T}{\sqrt{d}}\right)V
-]
+```
+{Attention}(Q, K, V) = {softmax}(QK^T/√d)V
+```
 
 Tradução humana:
 
